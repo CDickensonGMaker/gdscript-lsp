@@ -8,6 +8,10 @@ Claude Code <-stdio-> bridge/gdscript-lsp-bridge.mjs <-TCP 6005-> Godot editor (
 
 The whole plugin is one Node script (`bridge/gdscript-lsp-bridge.mjs`) with no dependencies, plus the plugin manifest in `.claude-plugin/marketplace.json`.
 
+## How this was made
+
+I'm a game designer, not a programmer. I designed this plugin and directed the work; the code was written by Claude Code agents in my Godot setup and checked by a reviewer agent and a test harness.
+
 ## Status
 
 This has been checked against a fake Godot language server (a test harness that passed 15 of 15 checks) and in a real Claude Code session talking to that fake server, where a diagnostic reached the model. **It has not yet been tested against a live Godot editor.** The harness is not included in this repository. It has only been run on Windows. Please open an issue if it misbehaves with a real editor.
