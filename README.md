@@ -1,6 +1,6 @@
 # gdscript-lsp
 
-Connects a coding agent to the GDScript language server built into the Godot 4 editor. When the agent edits a `.gd` file, the errors and warnings the Godot editor reports for that file come back to it. Hover and go-to-definition work too.
+Connects a coding agent to the GDScript language server built into the Godot 4 editor. When the agent edits a `.gd` file, the errors and warnings the Godot editor reports for that file come back to it. It also passes hover and go-to-definition through from the open editor.
 
 It works three ways, from the same script:
 

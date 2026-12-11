@@ -214,7 +214,7 @@ function onClaude(msg) {
     toClaude({
       jsonrpc: "2.0",
       id: msg.id,
-      result: { capabilities: CAPABILITIES, serverInfo: { name: "godot-gdscript-bridge", version: "1.0.0" } },
+      result: { capabilities: CAPABILITIES, serverInfo: { name: "godot-gdscript-bridge", version: VERSION } },
     });
     maybeHandshake();
     return;
