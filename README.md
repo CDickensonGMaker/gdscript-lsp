@@ -14,7 +14,17 @@ I'm a game designer, not a programmer. I designed this plugin and directed the w
 
 ## Status
 
-This has been checked against a fake Godot language server (a test harness that passed 15 of 15 checks) and in a real Claude Code session talking to that fake server, where a diagnostic reached the model. **It has not yet been tested against a live Godot editor.** The harness is not included in this repository. It has only been run on Windows. Please open an issue if it misbehaves with a real editor.
+Checked three ways: a fake language server (a test harness, 15 of 15 checks passed), a real Claude Code session against that fake server, and live use with a Godot 4 editor open on a real game project. It has only been run on Windows. Hover, go-to-definition and references are forwarded to the editor, but they have only been tried against the fake server; I have not used them in live work yet. Please open an issue if it misbehaves.
+
+## Real-world use
+
+I used it while building Mind Prison (a Godot 4 game) with Claude Code. Between 2026-11-16 and 2026-12-10, in 3 sessions, the editor sent back 857 diagnostics on 43 GDScript files: 91 errors and 766 warnings. I counted them by reading my own Claude Code transcripts.
+
+The 91 error rows are 30 distinct errors (same file and message counted once). After 27 of them, Claude edited that file and the error was not reported again in the same session (90%). I read that silence as fixed; I did not check it against the editor again. Most were what you would expect while editing: a function called before it was written, a variable declared twice, an argument of the wrong type, "cannot infer the type". Several were fixed within seconds of the report.
+
+It only reports while a Godot editor is open on the project. In headless Godot runs from the same period, I found 34 further compile errors that had not been reported first, mostly at times when no editor was attached (25 if the "autoload not found" lines, which an editor would probably not flag, are left out). Taking those into account, 30 of 64 compile-time errors were reported first (47%); counting only the sessions where the plugin was running, 30 of 44 (68%). Method for both: errors reported by the plugin divided by (reported + headless-run compile errors with no earlier report for that file in the session); runtime errors are not counted, because a language server cannot find them.
+
+This is one game and one person, so treat the numbers as a log of real use, not a benchmark.
 
 ## Why it exists
 
@@ -69,7 +79,8 @@ To update later, run `claude plugin marketplace update local-godot-tools`, reins
 
 ## Limitations
 
-- Not yet tested against a live Godot editor (see Status).
+- Diagnostics are proven in live use; hover, go-to-definition and references have only been tried against the fake server (see Status).
+- It only reports while a Godot editor is open on the project.
 - Only run on Windows so far. Nothing in the code is Windows-specific, but macOS and Linux are untested.
 - It connects to one editor at a time, on one port. If you have two Godot editors open, only the one listening on the configured port is used, and files from the other project are skipped by the project guard.
 - Path comparison in the project guard ignores letter case. On a case-sensitive file system, two project folders whose paths differ only by case would be treated as the same project.
