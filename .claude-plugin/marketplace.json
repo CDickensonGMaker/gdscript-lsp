@@ -3,14 +3,14 @@
   "owner": { "name": "Caleb Dickenson" },
   "metadata": {
     "description": "Godot tooling for Claude Code",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "gdscript-lsp",
       "source": "./",
       "description": "GDScript diagnostics, hover and go-to-definition from the open Godot editor's built-in LSP. Attach-only (never launches Godot); files from a project other than the one the editor has open are never sent.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": { "name": "Caleb Dickenson" },
       "category": "development",
       "strict": false,
